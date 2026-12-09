@@ -421,12 +421,13 @@ ax.legend(handles=leg_h, frameon=False, loc="upper right", fontsize=9.8, handlet
 ax = fig.add_subplot(gs[0, 1])
 dep = supp["deployment_sensitivity"]
 labels_d = ["n = 1\n(Online)", "n ≤ 16", "n ≤ 32", "n ≤ 64", "Full\nsite"]
+full_ref = posthoc["ablations"]["Full MS-DiffNet (Nested LOSO)"]
 mac_m = np.array([
     dep["Online Inductive (n_t=1)"]["mac_auc"],
     dep["Unlabeled Batch n_t <= 16"]["mac_auc"][0],
     dep["Unlabeled Batch n_t <= 32"]["mac_auc"][0],
     dep["Unlabeled Batch n_t <= 64"]["mac_auc"][0],
-    dep["Full Unlabeled Site (Transd.)"]["mac_auc"][0],
+    full_ref["mac_auc"],
 ])
 mac_sd = np.array([
     0.0,
@@ -440,7 +441,7 @@ pool_m = np.array([
     dep["Unlabeled Batch n_t <= 16"]["pool_auc"][0],
     dep["Unlabeled Batch n_t <= 32"]["pool_auc"][0],
     dep["Unlabeled Batch n_t <= 64"]["pool_auc"][0],
-    dep["Full Unlabeled Site (Transd.)"]["pool_auc"][0],
+    full_ref["pool_auc"],
 ])
 pool_sd = np.array([
     0.0,
