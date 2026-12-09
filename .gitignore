@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.npz
+*.npy
+*.csv
+*.xlsx
+*.nii
+*.nii.gz
+cache/
+nilearn_data/
+raw_data/
+*.pdf
+*.aux
+*.log
