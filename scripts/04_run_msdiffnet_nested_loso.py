@@ -7,7 +7,7 @@ from sklearn.metrics import roc_auc_score, accuracy_score, balanced_accuracy_sco
 from scipy.stats import wilcoxon, norm
 
 t0 = time.time()
-WORK_DIR = r"D:\CodexRuns\biology_revision_20261208"
+WORK_DIR = os.environ.get("MSDIFFNET_WORK_DIR", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CACHE_DIR = os.path.join(WORK_DIR, "cache")
 NESTED_DIR = os.path.join(CACHE_DIR, "nested_639_oof")
 INNER_DIR = os.path.join(CACHE_DIR, "inner120_svd_ev7")

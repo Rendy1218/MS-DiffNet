@@ -25,11 +25,11 @@ from matplotlib.lines import Line2D
 import matplotlib.gridspec as gridspec
 
 t0 = time.time()
-WORK_DIR = r"D:\CodexRuns\biology_revision_20261208"
+WORK_DIR = os.environ.get("MSDIFFNET_WORK_DIR", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CACHE_DIR = os.path.join(WORK_DIR, "cache")
 OUT_DIR = os.path.join(WORK_DIR, "final_benchmark")
 FIG_DIR = os.path.join(OUT_DIR, "figures_v3")
-PHENO_XLSX = r"E:\Deyi\Datasets\REST_meta_MDD\Raw\REST_meta_MDD\REST_meta_MDD\REST-meta-MDD-PhenotypicData_WithHAMDSubItem_V4.xlsx"
+PHENO_XLSX = os.environ.get("REST_META_MDD_PHENO_XLSX", "./data/REST_meta_MDD/REST-meta-MDD-PhenotypicData_WithHAMDSubItem_V4.xlsx")
 os.makedirs(FIG_DIR, exist_ok=True)
 
 # ==============================================================================

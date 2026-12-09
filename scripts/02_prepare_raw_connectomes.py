@@ -12,8 +12,8 @@ from nilearn import datasets as nd
 from nilearn.image import resample_to_img
 
 t0 = time.time()
-WORK_DIR = r"D:\CodexRuns\biology_revision_20261208"
-DATA_DIR = r"E:\Deyi\Datasets\REST_meta_MDD\Processed"
+WORK_DIR = os.environ.get("MSDIFFNET_WORK_DIR", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATA_DIR = os.environ.get("REST_META_MDD_DATA_DIR", "./data/REST_meta_MDD")
 ATLAS_DIR = os.path.join(WORK_DIR, "atlases")
 NILEARN_DIR = os.path.join(WORK_DIR, "nilearn_data")
 CACHE_DIR = os.path.join(WORK_DIR, "cache")

@@ -5,8 +5,8 @@ ALL verified LaTeX tables directly from saved JSON/log outputs (zero manual copy
 """
 import os, json, shutil
 
-SRC_FIG = "/Users/rendy/.gemini/antigravity-cli/brain/f79f9c66-338d-4b67-afae-faf90b511880/scratch/final_figures"
-MS_DIR  = "/Users/rendy/Desktop/毕业论文临时/MDPI 审稿/biology-4747853"
+SRC_FIG = os.environ.get("MSDIFFNET_RESULTS_DIR", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results"))
+MS_DIR  = os.environ.get("MSDIFFNET_TABLES_OUT", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "latex_tables"))
 
 # 1. Copy all 10 verified editorial PDFs into manuscript directory
 PDFS = [

@@ -5,7 +5,7 @@ import nibabel as nib
 from nilearn import datasets as nd
 from nilearn.image import resample_to_img
 
-work_dir = r"D:\CodexRuns\biology_revision_20261208"
+work_dir = os.environ.get("MSDIFFNET_WORK_DIR", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 atlas_dir = os.path.join(work_dir, "atlases")
 nilearn_dir = os.path.join(work_dir, "nilearn_data")
 os.makedirs(atlas_dir, exist_ok=True)

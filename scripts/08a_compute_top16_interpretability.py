@@ -18,7 +18,7 @@ import matplotlib.patches as patches
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 
 t0 = time.time()
-WORK_DIR = r"D:\CodexRuns\biology_revision_20261208"
+WORK_DIR = os.environ.get("MSDIFFNET_WORK_DIR", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CACHE_DIR = os.path.join(WORK_DIR, "cache")
 NESTED_DIR = os.path.join(CACHE_DIR, "nested_639_oof")
 ATLAS_DIR = os.path.join(WORK_DIR, "atlases")

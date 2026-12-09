@@ -7,7 +7,7 @@ immediately legible at MDPI column width (~13.8 cm): >70% graphics, <30% crisp l
 """
 import os, subprocess
 
-OUT_DIR = "/Users/rendy/.gemini/antigravity-cli/brain/f79f9c66-338d-4b67-afae-faf90b511880/scratch/final_figures"
+OUT_DIR = os.environ.get("MSDIFFNET_OUT_DIR", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets"))
 os.makedirs(OUT_DIR, exist_ok=True)
 
 

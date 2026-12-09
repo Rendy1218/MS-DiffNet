@@ -8,11 +8,11 @@ from sklearn.metrics import roc_auc_score, accuracy_score, balanced_accuracy_sco
 from scipy.stats import wilcoxon, norm, spearmanr, mannwhitneyu
 
 t0 = time.time()
-WORK_DIR = r"D:\CodexRuns\biology_revision_20261208"
+WORK_DIR = os.environ.get("MSDIFFNET_WORK_DIR", os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 CACHE_DIR = os.path.join(WORK_DIR, "cache")
 NESTED_DIR = os.path.join(CACHE_DIR, "nested_639_oof")
 OUT_DIR = os.path.join(WORK_DIR, "final_benchmark")
-PHENO_XLSX = r"E:\Deyi\Datasets\REST_meta_MDD\Raw\REST_meta_MDD\REST_meta_MDD\REST-meta-MDD-PhenotypicData_WithHAMDSubItem_V4.xlsx"
+PHENO_XLSX = os.environ.get("REST_META_MDD_PHENO_XLSX", "./data/REST_meta_MDD/REST-meta-MDD-PhenotypicData_WithHAMDSubItem_V4.xlsx")
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 SEEDS = [3109, 7121, 12203, 19009, 25117, 33613, 41719, 46021, 59009, 65063]
